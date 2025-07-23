@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KashCasino Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        casino: {
+                            gold: '#FFD700',
+                            dark: '#1a1a2e',
+                            purple: '#16213e',
+                            blue: '#0f3460',
+                            red: '#e94560',
+                            green: '#00ff88'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px #FFD700, 0 0 10px #FFD700, 0 0 15px #FFD700' },
+                            '100%': { boxShadow: '0 0 10px #FFD700, 0 0 20px #FFD700, 0 0 30px #FFD700' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="bg-casino-dark/80 backdrop-blur-sm border-b border-casino-gold/20 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <h1 class="text-casino-gold font-bold text-xl">KashCasino</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-casino-gold/20 rounded-full px-4 py-2 border border-casino-gold/30">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-casino-gold text-lg">🪙</span>
+                            <span class="text-casino-gold font-bold">1,000</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center border-2 border-casino-gold/30">
+                            <span class="text-white font-bold text-sm">JD</span>
+                        </div>
+                        <span class="text-white font-medium hidden sm:block">John Doe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen p-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Welcome Section -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-casino-gold mb-4">
+                    Welcome to KashCasino! 🎰
+                </h1>
+                <p class="text-gray-300 text-lg">
+                    Choose your game and start playing with friends!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Game Rooms -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-2xl font-bold text-casino-gold mb-6">Game Rooms</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- 8 Ball Pool -->
+                        <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20 hover:border-casino-gold/40 transition-all duration-300 hover:shadow-lg hover:shadow-casino-gold/20 group">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🎱</div>
+                                <h3 class="text-casino-gold font-bold text-xl mb-2">8 Ball Pool</h3>
+                                <p class="text-gray-300 text-sm mb-4">Classic billiards game with realistic physics</p>
+                                <div class="text-casino-gold/70 text-sm mb-4">2 Players</div>
+                                <div class="space-y-3">
+                                    <button class="w-full bg-casino-gold text-casino-dark font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/80 transition-colors duration-200 transform hover:scale-105">
+                                        Play Now
+                                    </button>
+                                    <button class="w-full bg-transparent border-2 border-casino-gold text-casino-gold font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/20 transition-all duration-200">
+                                        Challenge Friends
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Uno -->
+                        <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20 hover:border-casino-gold/40 transition-all duration-300 hover:shadow-lg hover:shadow-casino-gold/20 group">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">🃏</div>
+                                <h3 class="text-casino-gold font-bold text-xl mb-2">Uno</h3>
+                                <p class="text-gray-300 text-sm mb-4">Fast-paced card game with special action cards</p>
+                                <div class="text-casino-gold/70 text-sm mb-4">4 Players</div>
+                                <div class="space-y-3">
+                                    <button class="w-full bg-casino-gold text-casino-dark font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/80 transition-colors duration-200 transform hover:scale-105">
+                                        Play Now
+                                    </button>
+                                    <button class="w-full bg-transparent border-2 border-casino-gold text-casino-gold font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/20 transition-all duration-200">
+                                        Challenge Friends
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chess -->
+                        <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20 hover:border-casino-gold/40 transition-all duration-300 hover:shadow-lg hover:shadow-casino-gold/20 group">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">♟️</div>
+                                <h3 class="text-casino-gold font-bold text-xl mb-2">Chess</h3>
+                                <p class="text-gray-300 text-sm mb-4">Strategic board game for two players</p>
+                                <div class="text-casino-gold/70 text-sm mb-4">2 Players</div>
+                                <div class="space-y-3">
+                                    <button class="w-full bg-casino-gold text-casino-dark font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/80 transition-colors duration-200 transform hover:scale-105">
+                                        Play Now
+                                    </button>
+                                    <button class="w-full bg-transparent border-2 border-casino-gold text-casino-gold font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/20 transition-all duration-200">
+                                        Challenge Friends
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Rock Paper Scissors -->
+                        <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20 hover:border-casino-gold/40 transition-all duration-300 hover:shadow-lg hover:shadow-casino-gold/20 group">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4 group-hover:scale-110 transition-transform duration-300">✂️</div>
+                                <h3 class="text-casino-gold font-bold text-xl mb-2">Rock Paper Scissors</h3>
+                                <p class="text-gray-300 text-sm mb-4">Quick decision game with instant results</p>
+                                <div class="text-casino-gold/70 text-sm mb-4">2 Players</div>
+                                <div class="space-y-3">
+                                    <button class="w-full bg-casino-gold text-casino-dark font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/80 transition-colors duration-200 transform hover:scale-105">
+                                        Play Now
+                                    </button>
+                                    <button class="w-full bg-transparent border-2 border-casino-gold text-casino-gold font-bold py-3 px-6 rounded-xl hover:bg-casino-gold/20 transition-all duration-200">
+                                        Challenge Friends
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="lg:col-span-1">
+                    <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20">
+                        <h2 class="text-2xl font-bold text-casino-gold mb-6">Leaderboard</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 bg-casino-dark/40 rounded-lg">
+                                <div class="text-casino-gold font-bold text-lg w-8">#1</div>
+                                <div class="text-2xl">👸</div>
+                                <div class="flex-1">
+                                    <div class="text-white font-medium">Alice</div>
+                                    <div class="text-casino-gold/70 text-sm">2500 points</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-casino-dark/40 rounded-lg">
+                                <div class="text-casino-gold font-bold text-lg w-8">#2</div>
+                                <div class="text-2xl">🤴</div>
+                                <div class="flex-1">
+                                    <div class="text-white font-medium">Bob</div>
+                                    <div class="text-casino-gold/70 text-sm">2200 points</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-3 bg-casino-dark/40 rounded-lg">
+                                <div class="text-casino-gold font-bold text-lg w-8">#3</div>
+                                <div class="text-2xl">🎭</div>
+                                <div class="flex-1">
+                                    <div class="text-white font-medium">Charlie</div>
+                                    <div class="text-casino-gold/70 text-sm">1900 points</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Online Players -->
+                    <div class="bg-casino-purple/60 backdrop-blur-sm rounded-2xl p-6 border border-casino-gold/20 mt-6">
+                        <h3 class="text-xl font-bold text-casino-gold mb-4">Online Players</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <div class="relative">
+                                <div class="w-12 h-12 rounded-full bg-casino-gold/20 flex items-center justify-center text-2xl">👸</div>
+                                <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-casino-dark"></div>
+                            </div>
+                            <div class="relative">
+                                <div class="w-12 h-12 rounded-full bg-casino-gold/20 flex items-center justify-center text-2xl">🤴</div>
+                                <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-casino-dark"></div>
+                            </div>
+                            <div class="relative">
+                                <div class="w-12 h-12 rounded-full bg-casino-gold/20 flex items-center justify-center text-2xl">🎭</div>
+                                <div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-casino-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Casino Atmosphere -->
+            <div class="mt-8 text-center">
+                <div class="inline-flex items-center space-x-2 bg-casino-gold/20 rounded-full px-6 py-3 border border-casino-gold/30">
+                    <span class="text-casino-gold">🎰</span>
+                    <span class="text-casino-gold font-medium">Casino is open 24/7!</span>
+                    <span class="text-casino-gold">🎰</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate Telegram Web App integration
+        window.Telegram = {
+            WebApp: {
+                ready: () => console.log('Telegram Web App ready'),
+                expand: () => console.log('Telegram Web App expanded'),
+                initDataUnsafe: {
+                    user: {
+                        id: 123456789,
+                        first_name: 'John',
+                        last_name: 'Doe',
+                        username: 'johndoe'
+                    }
+                }
+            }
+        };
+    </script>
+</body>
+</html> 
