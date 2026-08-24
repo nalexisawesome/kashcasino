@@ -1,0 +1,14 @@
+interface:
+  display_name: AI Dropshipping Operator
+  short_description: Research, launch, test, and scale stores
+  default_prompt: Use $operate-dropshipping to advance my store through the next incomplete
+    revenue gate.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

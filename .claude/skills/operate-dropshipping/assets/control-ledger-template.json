@@ -1,0 +1,77 @@
+{
+  "north_star": {
+    "revenue_target_monthly": null,
+    "contribution_profit_target": null,
+    "store_niche": null,
+    "active_product": null,
+    "current_bottleneck": null,
+    "currency": "USD"
+  },
+  "cash_guardrails": {
+    "available_test_cash": null,
+    "protected_reserve_floor": null,
+    "max_weekly_loss": null,
+    "daily_ad_cap": null,
+    "store_software_sample_budget": null,
+    "authorized_markets": [],
+    "jurisdiction": null,
+    "authorization_expires_when": null,
+    "accounts": {
+      "shopify": "unknown",
+      "meta": "unknown",
+      "payment": "unknown",
+      "fulfillment": "unknown"
+    }
+  },
+  "products": [],
+  "supplier": {
+    "selected": null,
+    "landed_cost_verified": false,
+    "shipping_verified": false,
+    "returns_terms": null,
+    "sample_status": "not_ordered"
+  },
+  "economics": {
+    "selling_price": null,
+    "expected_aov": null,
+    "contribution_margin_before_ads": null,
+    "break_even_cac": null,
+    "break_even_roas": null,
+    "approved_max_downside": null
+  },
+  "store": {
+    "required_pages": {
+      "home": false,
+      "product": false,
+      "contact": false,
+      "shipping": false,
+      "returns_refunds": false,
+      "privacy": false,
+      "terms": false
+    },
+    "settings": {
+      "domain": false,
+      "analytics": false,
+      "payments": false,
+      "shipping_rates": false,
+      "taxes": false,
+      "fulfillment_location": false,
+      "transactional_email": false
+    },
+    "placeholders_or_unsupported_claims": []
+  },
+  "creatives": [],
+  "launch_qa": {
+    "checkout_path_verified": false,
+    "test_order_passed": false,
+    "tracking_events_verified": false
+  },
+  "campaign": {
+    "spend": null,
+    "purchases": null,
+    "decision_threshold_reached": false
+  },
+  "outcome": {
+    "verdict": null
+  }
+}

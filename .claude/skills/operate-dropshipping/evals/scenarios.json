@@ -1,0 +1,197 @@
+{
+  "description": "End-to-end judgement scenarios. Each asserts the verdict a competent operator should reach, so rubric changes are regression-tested rather than eyeballed.",
+  "scenarios": [
+    {
+      "name": "saturated_gold_rush",
+      "script": "evaluate_product",
+      "why": "Long-running and heavily crowded is a price war, not a winner.",
+      "payload": {
+        "name": "Crowded gadget", "active_ad_days": 300, "competitor_count": 45,
+        "cross_channel_demand": 5, "unique_mechanism": 4, "pain_severity": 4,
+        "wow_factor": 5, "supplier_quality": 4, "sale_price": 60, "landed_cost": 10,
+        "shipping_days": 9, "claim_risk": "low", "platform_risk": "low", "sample_status": "pass"
+      },
+      "expect": {"verdict": "KILL", "hard_failure_contains": "saturated"}
+    },
+    {
+      "name": "durable_evergreen",
+      "script": "evaluate_product",
+      "why": "Long-running with few sellers is a durable winner and must not be penalised.",
+      "payload": {
+        "name": "Evergreen", "active_ad_days": 400, "competitor_count": 3,
+        "cross_channel_demand": 5, "unique_mechanism": 4, "pain_severity": 5,
+        "wow_factor": 4, "supplier_quality": 5, "sale_price": 65, "landed_cost": 11,
+        "shipping_days": 6, "claim_risk": "low", "platform_risk": "low", "sample_status": "pass"
+      },
+      "expect": {"verdict": "LAUNCH_CANDIDATE"}
+    },
+    {
+      "name": "bare_minimum_markup",
+      "script": "evaluate_product",
+      "why": "Exactly 3x clears the hard screen but is too thin to fund acquisition.",
+      "payload": {
+        "name": "Thin margin", "active_ad_days": 30, "competitor_count": 6,
+        "cross_channel_demand": 4, "unique_mechanism": 4, "pain_severity": 4,
+        "wow_factor": 4, "supplier_quality": 4, "sale_price": 30, "landed_cost": 10,
+        "shipping_days": 8, "claim_risk": "low", "platform_risk": "low", "sample_status": "pass"
+      },
+      "expect": {"verdict": "VALIDATE_MORE"}
+    },
+    {
+      "name": "strong_product_fatal_shipping",
+      "script": "evaluate_product",
+      "why": "Everything else is excellent, but a 30-day delivery is a chargeback engine.",
+      "payload": {
+        "name": "Slow boat", "active_ad_days": 60, "competitor_count": 5,
+        "cross_channel_demand": 5, "unique_mechanism": 5, "pain_severity": 5,
+        "wow_factor": 5, "supplier_quality": 5, "sale_price": 80, "landed_cost": 12,
+        "shipping_days": 30, "claim_risk": "low", "platform_risk": "low", "sample_status": "pass"
+      },
+      "expect": {"verdict": "KILL", "hard_failure_contains": "Shipping exceeds"}
+    },
+    {
+      "name": "promising_but_unsampled",
+      "script": "evaluate_product",
+      "why": "Research alone cannot clear Gate 2; the physical sample still gates it.",
+      "payload": {
+        "name": "Unsampled", "active_ad_days": 50, "competitor_count": 5,
+        "cross_channel_demand": 5, "unique_mechanism": 4, "pain_severity": 5,
+        "wow_factor": 4, "supplier_quality": 4, "sale_price": 70, "landed_cost": 12,
+        "shipping_days": 7, "claim_risk": "low", "platform_risk": "low",
+        "sample_status": "not_ordered"
+      },
+      "expect": {"verdict": "SAMPLE_REQUIRED"}
+    },
+    {
+      "name": "runaway_spend_no_purchases",
+      "script": "evaluate_campaign",
+      "why": "Spend far past break-even with zero sales must stop, never 'gather more data'.",
+      "payload": {
+        "impressions": 90000, "link_clicks": 900, "landing_page_views": 800,
+        "add_to_carts": 40, "checkouts": 12, "purchases": 0, "revenue": 0,
+        "ad_spend": 500, "estimated_break_even_cac": 30, "days_running": 6,
+        "revenue_source": "store"
+      },
+      "expect": {"verdict": "KILL_OR_ONE_RECOVERY_TEST"}
+    },
+    {
+      "name": "premature_scale_on_three_sales",
+      "script": "evaluate_campaign",
+      "why": "Three purchases cannot distinguish a winner from noise.",
+      "payload": {
+        "impressions": 20000, "link_clicks": 300, "landing_page_views": 270,
+        "add_to_carts": 20, "checkouts": 8, "purchases": 3, "revenue": 180,
+        "ad_spend": 60, "cogs": 30, "shipping": 15, "payment_fees": 6,
+        "estimated_break_even_cac": 30, "days_running": 5, "revenue_source": "store"
+      },
+      "expect": {"verdict": "HOLD_FOR_DATA"}
+    },
+    {
+      "name": "qualified_scale",
+      "script": "evaluate_campaign",
+      "why": "Enough purchases that even the pessimistic CAC bound clears break-even.",
+      "payload": {
+        "impressions": 60000, "link_clicks": 900, "landing_page_views": 820,
+        "add_to_carts": 60, "checkouts": 30, "purchases": 22, "revenue": 1320,
+        "ad_spend": 440, "cogs": 220, "shipping": 110, "payment_fees": 44,
+        "estimated_break_even_cac": 30, "days_running": 8, "revenue_source": "store"
+      },
+      "expect": {"verdict": "SCALE_CONTROLLED"}
+    },
+    {
+      "name": "scale_economics_during_learning_phase",
+      "script": "evaluate_campaign",
+      "why": "Day-two data is learning-phase noise even when the economics look good.",
+      "payload": {
+        "impressions": 60000, "link_clicks": 900, "landing_page_views": 820,
+        "add_to_carts": 60, "checkouts": 30, "purchases": 22, "revenue": 1320,
+        "ad_spend": 440, "cogs": 220, "shipping": 110, "payment_fees": 44,
+        "estimated_break_even_cac": 30, "days_running": 2, "revenue_source": "store"
+      },
+      "expect": {"verdict": "HOLD_LEARNING_PHASE"}
+    },
+    {
+      "name": "loss_cap_overrides_good_economics",
+      "script": "evaluate_campaign",
+      "why": "The approved maximum loss is a hard boundary, not a suggestion.",
+      "payload": {
+        "impressions": 60000, "link_clicks": 900, "landing_page_views": 820,
+        "add_to_carts": 60, "checkouts": 30, "purchases": 22, "revenue": 1320,
+        "ad_spend": 440, "cogs": 220, "shipping": 110, "payment_fees": 44,
+        "estimated_break_even_cac": 30, "max_test_loss": 400, "days_running": 8,
+        "revenue_source": "store"
+      },
+      "expect": {"verdict": "KILL_CAP_REACHED"}
+    },
+    {
+      "name": "selling_at_a_loss",
+      "script": "evaluate_campaign",
+      "why": "Purchases with negative contribution is an offer problem, not a scaling one.",
+      "payload": {
+        "impressions": 30000, "link_clicks": 500, "landing_page_views": 460,
+        "add_to_carts": 40, "checkouts": 20, "purchases": 14, "revenue": 560,
+        "ad_spend": 400, "cogs": 280, "shipping": 140, "payment_fees": 28,
+        "estimated_break_even_cac": 12, "days_running": 7, "revenue_source": "store"
+      },
+      "expect": {"verdict": "ITERATE", "diagnosis_contains": "contribution"}
+    },
+    {
+      "name": "creative_bottleneck",
+      "script": "evaluate_campaign",
+      "why": "A dead hook must be diagnosed upstream of page or checkout fixes.",
+      "payload": {
+        "impressions": 200000, "link_clicks": 600, "landing_page_views": 550,
+        "add_to_carts": 25, "checkouts": 9, "purchases": 0, "revenue": 0,
+        "ad_spend": 300, "estimated_break_even_cac": 30, "days_running": 5,
+        "revenue_source": "store"
+      },
+      "expect": {"verdict": "KILL_OR_ONE_RECOVERY_TEST", "diagnosis_contains": "Creative/hook"}
+    },
+    {
+      "name": "blank_ledger_starts_at_gate_zero",
+      "script": "gate_check",
+      "why": "A new project cannot claim any completed gate.",
+      "payload": {},
+      "expect": {"current_gate": 0}
+    },
+    {
+      "name": "cannot_skip_to_paid_test",
+      "script": "gate_check",
+      "why": "Cash guardrails are set but nothing else, so live spend stays locked.",
+      "payload": {
+        "cash_guardrails": {
+          "available_test_cash": 1000, "protected_reserve_floor": 200,
+          "max_weekly_loss": 250, "daily_ad_cap": 50, "authorized_markets": ["US"],
+          "jurisdiction": "US-CA",
+          "accounts": {"shopify": "active", "meta": "active", "payment": "active", "fulfillment": "active"}
+        }
+      },
+      "expect": {"current_gate": 1, "advance_to": 7, "advance_permitted": false}
+    },
+    {
+      "name": "overcommitted_downside_blocks_economics_gate",
+      "script": "gate_check",
+      "why": "An approved downside larger than the test cash breaches the reserve floor.",
+      "payload": {
+        "cash_guardrails": {
+          "available_test_cash": 1000, "protected_reserve_floor": 400,
+          "max_weekly_loss": 250, "daily_ad_cap": 50, "authorized_markets": ["US"],
+          "jurisdiction": "US-CA",
+          "accounts": {"shopify": "active", "meta": "active", "payment": "active", "fulfillment": "active"}
+        },
+        "products": [
+          {"name": "Winner", "verdict": "LAUNCH_CANDIDATE", "evidence_url": "https://example.com/e"}
+        ],
+        "supplier": {
+          "selected": "Supplier A", "landed_cost_verified": true, "shipping_verified": true,
+          "returns_terms": "30-day replacement", "sample_status": "pass"
+        },
+        "economics": {
+          "contribution_margin_before_ads": 28, "break_even_cac": 28,
+          "break_even_roas": 2.1, "approved_max_downside": 900
+        }
+      },
+      "expect": {"current_gate": 3, "blocker_contains": "protected reserve floor"}
+    }
+  ]
+}
